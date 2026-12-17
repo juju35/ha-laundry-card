@@ -11,3 +11,8 @@ export const shots = [
     dark: true,
   },
 ];
+
+export const gifs = [
+  { type: "laundry-card", width: 460, file: "breeze", dark: false, scene: true },
+  { type: "laundry-card", width: 460, file: "breeze-dark", dark: true, scene: true },
+];

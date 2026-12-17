@@ -149,6 +149,12 @@ line: garden
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/clothesline.png" alt="Clothesline" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/clothesline-dark.png" alt="Clothesline, dark" width="400"> |
 
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze.gif" alt="Laundry breeze animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze-dark.gif" alt="Laundry breeze animated, dark" width="400"> |
+
 ## How it works
 
 Requires hourly forecasts with temperature, relative humidity, wind speed and a condition or precipitation field. Starts are limited to today's remaining full forecast slots in Home Assistant local time. A load can finish tomorrow. Rain probability at or above the configured percentage, precipitation, freezing weather, strong wind or missing data interrupt a window.
