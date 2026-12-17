@@ -27,3 +27,7 @@ All calculations run in the browser while the dashboard is open.
 ## Development
 
 Use Node.js 20 or later. No dependencies. Run `npm test` and `npm run build` and commit the regenerated file in `dist/`.
+
+## Narrow layout in dark mode
+
+![Dark preview with simulated data](dark.png)
