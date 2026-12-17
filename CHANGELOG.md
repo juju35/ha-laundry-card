@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- Rain warnings remain active even if an hourly forecast omits humidity, temperature or wind. Incomplete slots contribute no drying progress. If a weather subscription fails, the card retries after one minute while connected.
+
 ## 1.0.0 - 2026-12-17
 
 ### Fixes

@@ -69,3 +69,33 @@ test("tomorrow cannot replace today", () =>
     ).best,
     null,
   ));
+
+test("rain without drying metrics overrides the previous sunny forecast", () => {
+  const prior = calc(slots, 0, 40);
+  for (const wet of [
+    { condition: "rainy" },
+    { precipitation_probability: 40 },
+    { precipitation: 1 },
+  ]) {
+    const next = calc([{ datetime: slots[0].datetime, ...wet }], 0, 40);
+    assert.equal(next.rain, 0);
+    const load = advance({ at: 0, slots: prior.slots }, next.slots, 0);
+    assert.equal(load.rain, true);
+    assert.equal(load.end, null);
+    assert.equal(advance(load, next.slots, hour).points, 0);
+  }
+});
+test("an empty forecast invalidates future progress without erasing elapsed points", () => {
+  const previous = {
+    at: 0,
+    slots: [
+      { time: 0, score: 80 },
+      { time: hour, score: 80 },
+      { time: hour * 2, score: 80 },
+    ],
+  };
+  const revised = advance(previous, [], hour);
+  assert.equal(revised.points, 80);
+  assert.equal(revised.end, null);
+  assert.equal(advance(revised, undefined, hour * 2).points, 80);
+});

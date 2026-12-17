@@ -165,6 +165,8 @@ Hang laundry starts now, even outside the recommended slot. Rain stops progress 
 
 Both cards share local storage by HA user and line ID (default weather entity), within one browser profile. Configure the same weather source and rain threshold for both.
 
+Rain warnings remain active even if an hourly forecast omits humidity, temperature or wind. Incomplete slots contribute no drying progress. If a weather subscription fails, the card retries after one minute while connected.
+
 ## Development
 
 ```bash
