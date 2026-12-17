@@ -1,3 +1,4 @@
+import { languageFor } from "./helpers.js";
 import { fields, defaults } from "./core.js";
 import { STRINGS } from "./i18n/strings.js";
 export class Editor extends HTMLElement {
@@ -18,7 +19,7 @@ export class Editor extends HTMLElement {
         ([name, _label, domain, device]) => ({
           name,
           selector:
-            domain === "object"
+            domain === "language" ? {select:{options:["auto",...Object.keys(STRINGS)]}}:domain === "object"
               ? { object: {} }
               : domain === "any"
                 ? { entity: {} }
@@ -41,8 +42,7 @@ export class Editor extends HTMLElement {
                       },
         }),
       );
-      this.form.computeLabel = ({ name }) => STRINGS[this.h.language?.startsWith("fr")?"fr":"en"][fields.find(f=>f[0]===name)?.[1]||"title"];
-this.form.addEventListener("value-changed", (e) => {
+      this.form.addEventListener("value-changed", (e) => {
         this.config = { ...this.config, ...e.detail.value };
         this.dispatchEvent(
           new CustomEvent("config-changed", {
@@ -53,6 +53,8 @@ this.form.addEventListener("value-changed", (e) => {
         );
       });
     }
+    const labels=STRINGS[languageFor(this.config,this.h)];
+    this.form.computeLabel=({name})=>labels[fields.find(f=>f[0]===name)?.[1]||"title"];
     this.form.hass = this.h;
     this.form.data = { ...defaults, ...this.config };
   }

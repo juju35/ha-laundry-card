@@ -46,5 +46,6 @@ export default {
   "line_id": "Identifiant du séchoir",
   "hourly_weather": "Météo horaire",
   "rain_threshold": "Seuil de pluie (%)",
-  "title": "Titre"
+  "title": "Titre",
+  "language": "Langue"
 };

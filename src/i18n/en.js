@@ -46,5 +46,6 @@ export default {
   "line_id": "Line ID",
   "hourly_weather": "Hourly weather",
   "rain_threshold": "Rain threshold (%)",
-  "title": "Title"
+  "title": "Title",
+  "language": "Language"
 };

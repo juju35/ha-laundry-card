@@ -1,6 +1,6 @@
 import { artwork } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
-import { esc, numeric } from "./helpers.js";
+import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
 import { rcMorph } from "./in-place-redraw.js";
 import { calculate, indoor, advance } from "./laundry-math.js";
@@ -107,12 +107,12 @@ export class Card extends HTMLElement {
     if (!this.isConnected || !this.h || !this.c) return;
     const h = this.h,
       c = this.c,
-      fr = h.language?.startsWith("fr"),
-      t = (key) => STRINGS[fr ? "fr" : "en"][key] ?? STRINGS.en[key];
+      lang = languageFor(c,h),
+      t = (key) => STRINGS[lang][key] ?? STRINGS.en[key];
     const state = (k) => h.states[c[k]],
       read = (k) => numeric(state(k)?.state);
     const fmt = (n) =>
-      new Intl.NumberFormat(fr ? "fr" : "en", {
+      new Intl.NumberFormat(lang, {
         maximumFractionDigits: 1,
       }).format(n);
     let title = c.title || t("laundry"),
@@ -131,7 +131,7 @@ export class Card extends HTMLElement {
       h.config.time_zone,
     );
     const stamp = (v) =>
-      new Date(v).toLocaleString(fr ? "fr-FR" : "en-GB", {
+      new Date(v).toLocaleString(lang === "en" ? "en-GB" : lang, {
         timeZone: h.config.time_zone,
         weekday: "short",
         hour: "2-digit",
@@ -166,7 +166,7 @@ export class Card extends HTMLElement {
     const sway = Math.max(1, 6 - speed / 5),
       angle = Math.min(13, speed * 0.45);
     const money = (n) =>
-      n.toLocaleString(fr ? "fr-FR" : "en-GB", {
+      n.toLocaleString(lang === "en" ? "en-GB" : lang, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       }) +
