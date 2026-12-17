@@ -65,7 +65,9 @@ export class Card extends HTMLElement {
       this.error = true;
       return;
     }
-    if (this.request?.conn === conn && this.request.id === id) return;
+    // The minute timer drives retries. Do not retry on every HA state update.
+    if (this.request?.conn === conn && this.request.id === id &&
+        (!this.request.retryAt || Date.now() < this.request.retryAt)) return;
     this.stop();
     const request = (this.request = { conn, id });
     conn
@@ -88,6 +90,7 @@ export class Card extends HTMLElement {
       })
       .catch(() => {
         if (this.request === request) {
+          request.retryAt = Date.now() + 60000;
           this.error = true;
           this.draw();
         }
@@ -158,7 +161,7 @@ export class Card extends HTMLElement {
         headline = t("no_window");
         note = t("insufficient_consecutive_drying_hours");
       }
-      if (x.rain) rows.push([t("next_rain"), stamp(x.rain)]);
+      if (x.rain != null) rows.push([t("next_rain"), stamp(x.rain)]);
     } else
       note = t("check_hourly_data_and_rain_threshold");
 
@@ -198,8 +201,9 @@ export class Card extends HTMLElement {
     const tracking = this.localName === "clothesline-card";
     if (tracking && !c.title) title = t("clothesline");
     if (session && Array.isArray(session.slots)) {
-      const updated = advance(session, x?.slots, Date.now());
-      if (x && this.lastForecast !== this.forecast) {
+      const refreshed = Array.isArray(this.forecast);
+      const updated = advance(session, refreshed ? (x?.slots ?? []) : undefined, Date.now());
+      if (refreshed && this.lastForecast !== this.forecast) {
         this.save(key, updated);
         this.lastForecast = this.forecast;
       }
@@ -227,13 +231,14 @@ export class Card extends HTMLElement {
           `${Math.floor(progress * 100)} %`,
         ],
       ];
-      if (x?.rain)
+      if (!updated.rain && !x && progress < 1) note = t("hourly_forecast_unavailable");
+      if (x?.rain != null)
         rows.push([t("next_rain"), stamp(x.rain)]);
       action = `<div class="panel"><div class="track"><i style="width:${progress * 100}%"></i></div></div><button data-line>${t("bring_in")}</button>`;
     } else if (x) {
       action =
         `<button data-line>${t("hang_laundry")}</button>`;
-      if (x.best && x.rain)
+      if (x.best && x.rain != null)
         note +=
           x.rain >= x.best.end
             ? t("before_rain")

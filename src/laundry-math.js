@@ -51,7 +51,8 @@ export function calculate(data, now, limit, units = {}, zone) {
     })
     .filter((s) => s.time > now - hour && s.time < now + 48 * hour)
     .sort((a, b) => a.time - b.time);
-  if (!slots.some((s) => s.score != null)) return null;
+  // Precipitation remains actionable even if the provider omits wind or humidity.
+  if (!slots.some((s) => s.score != null || s.wet)) return null;
   const day = zone
     ? new Intl.DateTimeFormat("sv-SE", { timeZone: zone })
     : null;
@@ -95,7 +96,9 @@ export function advance(session, slots, now) {
     );
     points += (dt / hour) * (s.score || 0);
   }
-  const future = slots?.length ? slots : history;
+  // An explicit empty update invalidates an old forecast. Only an absent
+  // update (for example while reconnecting) may reuse the saved forecast.
+  const future = slots ?? history;
   let total = points,
     end = points >= 200 ? now : null,
     rain = false;
