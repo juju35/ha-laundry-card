@@ -1,0 +1,19 @@
+{
+  "name": "ha-laundry-card",
+  "version": "0.1.0",
+  "description": "Find a dry outdoor laundry window using hourly weather forecasts.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/laundry-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  },
+  "license": "MIT"
+}
