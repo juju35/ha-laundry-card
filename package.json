@@ -1,6 +1,6 @@
 {
   "name": "ha-laundry-card",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Find a dry outdoor laundry window using hourly weather forecasts.",
   "private": true,
   "type": "module",
