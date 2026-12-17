@@ -1,0 +1,68 @@
+export function calculate(data, now, limit, units = {}) {
+  const hour = 3600000,
+    num = (v) => (v == null || v === "" ? NaN : Number(v));
+  if (!Array.isArray(data) || !(limit > 0 && limit <= 100)) return null;
+  const slots = data
+    .map((p) => {
+      const time = Date.parse(p.datetime),
+        rh = num(p.humidity),
+        raw = num(p.temperature),
+        wind = num(p.wind_speed);
+      const temp = units.temperature_unit === "°F" ? ((raw - 32) * 5) / 9 : raw;
+      const speed =
+        wind *
+        ({ "m/s": 3.6, mph: 1.609, kn: 1.852, "ft/s": 1.09728 }[
+          units.wind_speed_unit
+        ] ?? 1);
+      const wet =
+        /rain|pouring|snow|hail|lightning|exceptional/.test(p.condition) ||
+        num(p.precipitation) > 0 ||
+        num(p.precipitation_probability) >= limit;
+      const known =
+        !!p.condition ||
+        Number.isFinite(num(p.precipitation)) ||
+        Number.isFinite(num(p.precipitation_probability));
+      if (
+        !known ||
+        ![rh, temp, speed].every(Number.isFinite) ||
+        rh < 0 ||
+        rh > 100 ||
+        speed < 0
+      )
+        return { time };
+      const score = Math.round(
+        Math.max(
+          0,
+          Math.min(
+            100,
+            (100 - rh) * 0.65 +
+              temp * 1.1 +
+              Math.min(speed, 25) * 0.7 +
+              (p.condition === "sunny" ? 10 : 0),
+          ),
+        ),
+      );
+      return { time, wet, score: wet || temp <= 0 || speed >= 50 ? 0 : score };
+    })
+    .filter((s) => s.time >= now && s.time < now + 48 * hour)
+    .sort((a, b) => a.time - b.time);
+  if (!slots.some((s) => s.score != null)) return null;
+  let best = null;
+  for (const s of slots) {
+    let total = 0,
+      n = 0;
+    for (const p of slots) {
+      if (p.time < s.time) continue;
+      if (p.time !== s.time + n * hour || !p.score) break;
+      total += p.score;
+      n++;
+      if (total >= 200) {
+        const score = Math.round(total / n);
+        if (!best || score > best.score)
+          best = { start: s.time, end: p.time + hour, score };
+        break;
+      }
+    }
+  }
+  return { best, rain: slots.find((s) => s.wet)?.time };
+}
