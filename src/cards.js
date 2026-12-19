@@ -1,4 +1,4 @@
-import { artwork } from "./artwork.js";
+import { artwork, backdrop } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
 import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
@@ -166,7 +166,8 @@ export class Card extends HTMLElement {
       note = t("check_hourly_data_and_rain_threshold");
 
     const speed = x?.slots.find((s) => Number.isFinite(s.speed))?.speed || 0;
-    const sway = Math.max(1, 6 - speed / 5),
+    // Gusty wind swings the laundry faster; periods stay divisors of the 4 s header loop.
+    const sway = speed >= 15 ? 1 : 2,
       angle = Math.min(13, speed * 0.45);
     const money = (n) =>
       n.toLocaleString(lang === "en" ? "en-GB" : lang, {
@@ -190,7 +191,8 @@ export class Card extends HTMLElement {
     const key =
       `clothesline:v1:${JSON.stringify([h.user?.id, c.line || c.weather])}`;
     let session = null,
-      runningStatus = "";
+      runningStatus = "",
+      sessionRain = false;
     try {
       session = this.localOnly
         ? this.memory?.[key]
@@ -220,6 +222,7 @@ export class Card extends HTMLElement {
           : updated.rain
             ? t("rain_expected")
             : t("drying");
+      sessionRain = Boolean(updated.rain);
       color = updated.rain ? "#d97706" : "#369974";
       note = updated.rain
         ? t("bring_laundry_in_before_rain")
@@ -272,9 +275,20 @@ export class Card extends HTMLElement {
           : t("wait")
         : t("unavailable"));
     const subtitle = headline;
+    const mode = runningStatus
+      ? progress >= 1
+        ? "dry"
+        : sessionRain
+          ? "rain"
+          : "sun"
+      : x && !x.best
+        ? "rain"
+        : x
+          ? "sun"
+          : "idle";
     const html = `<ha-card style="--c:${x ? color : "var(--secondary-text-color,#808890)"}"><style>${styles(sway,angle)}</style>
-    <div class="hdr ${night ? "night" : ""}"><div class="ground"></div>
-    ${artwork()}
+    <div class="hdr ${night ? "night" : ""}">${backdrop(mode)}<div class="ground"></div>
+    ${artwork(mode)}
     <div class="head"><div class="badge-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3Q12 10 16 3l6 4-3 5-2-1v10H7V11l-2 1-3-5Z"/></svg></div>
     <div class="titles"><div class="name" title="${esc(title)}">${esc(title)}</div><div class="sub">${esc(subtitle)}</div><div class="pill">${esc(status)}</div></div></div></div>
     <div class="body">${rows.map(([k, v]) => `<div class="tile">${esc(k)}<b>${esc(v)}</b></div>`).join("")}<footer>${esc(note)}</footer>${action}</div></ha-card>`;
