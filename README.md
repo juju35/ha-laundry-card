@@ -138,7 +138,7 @@ line: garden
 
 | State | Light | Dark |
 |---|---|---|
-| Favourable drying window — swaying laundry, drifting cloud, rotating sunbeams and cross-breeze | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze.gif" alt="Laundry breeze animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze-dark.gif" alt="Laundry breeze animated, dark" width="400"> |
+| Favourable drying window — swaying laundry, drifting clouds, rotating sunbeams, pulsing sun halo and cross-breeze (rain falls when rain is expected) | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze.gif" alt="Laundry breeze animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/screenshots/breeze-dark.gif" alt="Laundry breeze animated, dark" width="400"> |
 
 ### Laundry
 

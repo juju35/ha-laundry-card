@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-19
+
+### Features
+
+- Illustrated header garden: hills, fence and drifting clouds; the sky now follows the outlook (sun when drying is favourable, grey sky and rain when rain is expected, sparkles when the laundry is dry, crescent moon and stars in the dark theme); pegs, braced posts and grass tufts.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes
