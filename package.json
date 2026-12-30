@@ -5,14 +5,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node --check dist/laundry-card.js",
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/laundry-card.js",
     "test": "node --test test/*.test.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "acorn": "^8.19.0",
     "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
     "playwright": "^1.66.1"
   },
   "license": "MIT"
