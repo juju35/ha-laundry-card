@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-laundry-card/main/images/icon.svg" alt="Laundry Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-laundry-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Plan outdoor drying from hourly weather forecasts with an illustrated Lovelace card for Home Assistant. Compare indoor, outdoor and tumble drying times and energy costs. Track a load across both cards and see the next rain warning.
 
 An hourly forecast is enough to get started. Add room sensors, a washer and your electricity price to compare three drying methods. The second card follows a load from the moment you hang it up.
