@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Urno vreme",
   "rain_threshold": "Prag dežja (%)",
   "title": "Naslov",
+  "animations": "Animacije",
   "language": "Jezik"
 };

@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Pogoda godzinowa",
   "rain_threshold": "Próg deszczu (%)",
   "title": "Tytuł",
+  "animations": "Animacje",
   "language": "Język"
 };

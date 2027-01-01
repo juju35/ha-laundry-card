@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Laikapstākļi pa stundām",
   "rain_threshold": "Lietus slieksnis (%)",
   "title": "Virsraksts",
+  "animations": "Animācijas",
   "language": "Valoda"
 };

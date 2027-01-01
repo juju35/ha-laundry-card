@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Meteorologia horária",
   "rain_threshold": "Limite de chuva (%)",
   "title": "Título",
+  "animations": "Animações",
   "language": "Idioma"
 };

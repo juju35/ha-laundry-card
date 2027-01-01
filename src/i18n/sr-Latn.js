@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Satna prognoza",
   "rain_threshold": "Prag kiše (%)",
   "title": "Naslov",
+  "animations": "Animacije",
   "language": "Jezik"
 };

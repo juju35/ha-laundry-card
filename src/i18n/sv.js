@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Timväder",
   "rain_threshold": "Regngräns (%)",
   "title": "Rubrik",
+  "animations": "Animationer",
   "language": "Språk"
 };

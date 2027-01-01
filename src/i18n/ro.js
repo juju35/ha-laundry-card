@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Vreme pe ore",
   "rain_threshold": "Prag de ploaie (%)",
   "title": "Titlu",
+  "animations": "Animații",
   "language": "Limbă"
 };

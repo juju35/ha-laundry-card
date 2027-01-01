@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Почасовая погода",
   "rain_threshold": "Порог дождя (%)",
   "title": "Заголовок",
+  "animations": "Анимации",
   "language": "Язык"
 };

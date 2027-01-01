@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Ωριαίος καιρός",
   "rain_threshold": "Όριο βροχής (%)",
   "title": "Τίτλος",
+  "animations": "Κινούμενα σχέδια",
   "language": "Γλώσσα"
 };

@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Hourly weather",
   "rain_threshold": "Rain threshold (%)",
   "title": "Title",
+  "animations": "Animations",
   "language": "Language"
 };
