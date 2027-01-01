@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Óránkénti időjárás",
   "rain_threshold": "Esőhatár (%)",
   "title": "Cím",
+  "animations": "Animációk",
   "language": "Nyelv"
 };

@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Hodinové počasie",
   "rain_threshold": "Prah dažďa (%)",
   "title": "Názov",
+  "animations": "Animácie",
   "language": "Jazyk"
 };

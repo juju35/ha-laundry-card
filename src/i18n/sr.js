@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Сатна прогноза",
   "rain_threshold": "Праг кише (%)",
   "title": "Наслов",
+  "animations": "Анимације",
   "language": "Језик"
 };

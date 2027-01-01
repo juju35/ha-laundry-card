@@ -19,7 +19,7 @@ export class Editor extends HTMLElement {
         ([name, _label, domain, device]) => ({
           name,
           selector:
-            domain === "language" ? {select:{options:["auto",...Object.keys(STRINGS)]}}:domain === "object"
+            domain === "language" ? {select:{options:["auto",...Object.keys(STRINGS)]}}:domain === "boolean" ? { boolean: {} } : domain === "object"
               ? { object: {} }
               : domain === "any"
                 ? { entity: {} }
@@ -44,6 +44,7 @@ export class Editor extends HTMLElement {
       );
       this.form.addEventListener("value-changed", (e) => {
         this.config = { ...this.config, ...e.detail.value };
+        if (this.config.animations === true) delete this.config.animations;
         this.dispatchEvent(
           new CustomEvent("config-changed", {
             detail: { config: this.config },
@@ -56,6 +57,6 @@ export class Editor extends HTMLElement {
     const labels=STRINGS[languageFor(this.config,this.h)];
     this.form.computeLabel=({name})=>labels[fields.find(f=>f[0]===name)?.[1]||"title"];
     this.form.hass = this.h;
-    this.form.data = { ...defaults, ...this.config };
+    this.form.data = { animations: true, ...defaults, ...this.config };
   }
 }

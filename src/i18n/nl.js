@@ -47,5 +47,6 @@ export default {
   "hourly_weather": "Weer per uur",
   "rain_threshold": "Regengrens (%)",
   "title": "Titel",
+  "animations": "Animaties",
   "language": "Taal"
 };

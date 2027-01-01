@@ -2,6 +2,7 @@ export const VERSION = "__VERSION__";
 export const tag = "laundry-card";
 export const fields = [
   ["language", "language", "language"],
+  ["animations", "animations", "boolean"],
   [
     "indoor_temperature",
     "indoor_temperature",
